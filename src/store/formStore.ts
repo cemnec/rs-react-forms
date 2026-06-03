@@ -8,7 +8,7 @@ type FormStore = {
   addSubmission: (submission: Submission) => void;
 };
 
-export const COUNTRIES = [
+const DEFAULT_COUNTRIES = [
   'Ukraine',
   'Poland',
   'Germany',
@@ -22,7 +22,7 @@ export const COUNTRIES = [
 ] as const;
 
 export const useFormStore = create<FormStore>((set) => ({
-  countries: [...COUNTRIES],
+  countries: [...DEFAULT_COUNTRIES],
   submissions: [],
   addSubmission: (submission) => {
     set((state) => ({
