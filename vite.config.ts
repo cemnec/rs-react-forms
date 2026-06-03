@@ -19,6 +19,8 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/**/index.ts',
         'src/types/**',
+        '**/*.css',
+        '**/*.module.css',
       ],
       thresholds: {
         statements: 80,
