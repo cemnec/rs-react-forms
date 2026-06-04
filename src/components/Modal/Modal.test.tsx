@@ -146,4 +146,33 @@ describe('Modal', () => {
 
     expect(openButton).toHaveFocus();
   });
+
+  it('traps focus inside modal when Tab is pressed', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Modal isOpen title="Test modal" onClose={vi.fn()}>
+        <button type="button">First action</button>
+        <button type="button">Second action</button>
+      </Modal>,
+    );
+
+    const closeButton = screen.getByRole('button', { name: /close modal/i });
+    const firstAction = screen.getByRole('button', { name: /first action/i });
+    const secondAction = screen.getByRole('button', { name: /second action/i });
+
+    closeButton.focus();
+
+    await user.tab();
+    expect(firstAction).toHaveFocus();
+
+    await user.tab();
+    expect(secondAction).toHaveFocus();
+
+    await user.tab();
+    expect(closeButton).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(secondAction).toHaveFocus();
+  });
 });

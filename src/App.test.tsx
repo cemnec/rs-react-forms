@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import App from './App';
 
@@ -25,14 +25,18 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens and closes modal', async () => {
+  it('opens and closes uncontrolled form modal', async () => {
     const user = userEvent.setup();
 
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /open modal/i }));
+    await user.click(
+      screen.getByRole('button', { name: /open uncontrolled form/i }),
+    );
 
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /uncontrolled form/i }),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /close modal/i }));
 

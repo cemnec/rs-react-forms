@@ -3,9 +3,14 @@ import './App.css';
 import { useState } from 'react';
 
 import { Modal } from './components/Modal/Modal';
+import { UncontrolledForm } from './forms/UncontrolledForm/UncontrolledForm';
 
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUncontrolledFormOpen, setIsUncontrolledFormOpen] = useState(false);
+
+  const closeUncontrolledForm = () => {
+    setIsUncontrolledFormOpen(false);
+  };
 
   return (
     <main className="app">
@@ -24,20 +29,20 @@ function App() {
             <button
               className="button button--primary"
               type="button"
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => setIsUncontrolledFormOpen(true)}
             >
-              Open modal
+              Open uncontrolled form
             </button>
           </div>
         </section>
       </div>
 
       <Modal
-        isOpen={isModalOpen}
-        title="Example modal"
-        onClose={() => setIsModalOpen(false)}
+        isOpen={isUncontrolledFormOpen}
+        title="Uncontrolled form"
+        onClose={closeUncontrolledForm}
       >
-        <p>Modal content</p>
+        <UncontrolledForm onSuccess={closeUncontrolledForm} />
       </Modal>
     </main>
   );
