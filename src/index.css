@@ -59,3 +59,10 @@ button {
 #root {
   min-height: 100vh;
 }
+
+.field-error {
+  margin: 6px 0 0;
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 600;
+}
