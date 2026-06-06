@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Modal } from './components/Modal/Modal';
 import { SubmissionCard } from './components/SubmissionCard/SubmissionCard';
+import { HookForm } from './forms/HookForm/HookForm';
 import { UncontrolledForm } from './forms/UncontrolledForm/UncontrolledForm';
 import { useFormStore } from './store/formStore';
 
@@ -13,6 +14,7 @@ function App() {
   const submissions = useFormStore((state) => state.submissions);
 
   const [isUncontrolledFormOpen, setIsUncontrolledFormOpen] = useState(false);
+  const [isHookFormOpen, setIsHookFormOpen] = useState(false);
   const [highlightedSubmissionId, setHighlightedSubmissionId] = useState<
     string | null
   >(null);
@@ -44,6 +46,10 @@ function App() {
     setIsUncontrolledFormOpen(false);
   };
 
+  const closeHookForm = () => {
+    setIsHookFormOpen(false);
+  };
+
   return (
     <main className="app">
       <div className="app__container">
@@ -64,6 +70,14 @@ function App() {
               onClick={() => setIsUncontrolledFormOpen(true)}
             >
               Open uncontrolled form
+            </button>
+
+            <button
+              className="button button--primary"
+              type="button"
+              onClick={() => setIsHookFormOpen(true)}
+            >
+              Open React Hook Form
             </button>
           </div>
         </section>
@@ -111,6 +125,14 @@ function App() {
         onClose={closeUncontrolledForm}
       >
         <UncontrolledForm onSuccess={closeUncontrolledForm} />
+      </Modal>
+
+      <Modal
+        isOpen={isHookFormOpen}
+        title="React Hook Form"
+        onClose={closeHookForm}
+      >
+        <HookForm onSuccess={closeHookForm} />
       </Modal>
     </main>
   );

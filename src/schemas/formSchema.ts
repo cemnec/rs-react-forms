@@ -58,8 +58,8 @@ export const createFormSchema = (countries: readonly string[]) =>
         error: 'Gender is required.',
       }),
 
-      termsAccepted: z.literal(true, {
-        error: 'You must accept the terms and conditions.',
+      termsAccepted: z.boolean().refine((value) => value, {
+        message: 'You must accept the terms and conditions.',
       }),
 
       imageBase64: z
@@ -86,4 +86,5 @@ export const createFormSchema = (countries: readonly string[]) =>
       message: 'Passwords must match.',
     });
 
-export type FormSchemaValues = z.infer<ReturnType<typeof createFormSchema>>;
+export type FormSchemaInput = z.input<ReturnType<typeof createFormSchema>>;
+export type FormSchemaValues = z.output<ReturnType<typeof createFormSchema>>;

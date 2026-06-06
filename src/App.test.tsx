@@ -1,6 +1,6 @@
-import { act,render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it , vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
 import { useFormStore } from './store/formStore';
@@ -108,5 +108,23 @@ describe('App', () => {
     expect(card).toHaveAttribute('data-highlighted', 'false');
 
     vi.useRealTimers();
+  });
+
+  it('opens and closes React Hook Form modal', async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(
+      screen.getByRole('button', { name: /open react hook form/i }),
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /react hook form/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /close modal/i }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

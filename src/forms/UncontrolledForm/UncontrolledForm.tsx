@@ -14,7 +14,8 @@ import {
   isAcceptedImageFile,
 } from '../../schemas/formSchema';
 import { useFormStore } from '../../store/formStore';
-import type { Gender, Submission } from '../../types/form';
+import type { Gender } from '../../types/form';
+import { createSubmission } from '../../utils/createSubmission';
 import { fileToBase64 } from '../../utils/fileToBase64';
 import styles from './UncontrolledForm.module.css';
 
@@ -40,19 +41,6 @@ const mapZodErrors = (error: z.ZodError): FormErrors => {
 
   return formErrors;
 };
-
-const createSubmission = (values: FormSchemaValues): Submission => ({
-  id: crypto.randomUUID(),
-  source: 'uncontrolled',
-  name: values.name,
-  age: values.age,
-  email: values.email,
-  gender: values.gender,
-  termsAccepted: values.termsAccepted,
-  imageBase64: values.imageBase64,
-  country: values.country,
-  createdAt: new Date().toISOString(),
-});
 
 export function UncontrolledForm({ onSuccess }: UncontrolledFormProps) {
   const countries = useFormStore((state) => state.countries);
@@ -128,7 +116,7 @@ export function UncontrolledForm({ onSuccess }: UncontrolledFormProps) {
       return;
     }
 
-    addSubmission(createSubmission(result.data));
+    addSubmission(createSubmission(result.data, 'uncontrolled'));
 
     form.reset();
     setErrors({});
