@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import styles from './Modal.module.css';
@@ -30,6 +30,7 @@ const getFocusableElements = (container: HTMLElement): HTMLElement[] =>
 export function Modal({ isOpen, title, onClose, children }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
+  const titleId = useId();
 
   useEffect(() => {
     if (!isOpen) {
@@ -113,7 +114,7 @@ export function Modal({ isOpen, title, onClose, children }: ModalProps) {
       onMouseDown={handleOverlayMouseDown}
     >
       <div
-        aria-labelledby="modal-title"
+        aria-labelledby={titleId}
         aria-modal="true"
         className={styles.dialog}
         ref={dialogRef}
@@ -121,7 +122,7 @@ export function Modal({ isOpen, title, onClose, children }: ModalProps) {
         tabIndex={-1}
       >
         <header className={styles.header}>
-          <h2 className={styles.title} id="modal-title">
+          <h2 className={styles.title} id={titleId}>
             {title}
           </h2>
 

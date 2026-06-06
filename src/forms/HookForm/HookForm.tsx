@@ -58,6 +58,7 @@ export function HookForm({ onSuccess }: HookFormProps) {
   });
 
   const [imagePreview, setImagePreview] = useState('');
+  const [imageFileError, setImageFileError] = useState('');
 
   const password =
     useWatch({
@@ -71,22 +72,31 @@ export function HookForm({ onSuccess }: HookFormProps) {
     const file = event.currentTarget.files?.[0];
 
     setImagePreview('');
+    setImageFileError('');
+    clearErrors('imageBase64');
+
     setValue('imageBase64', '', {
       shouldDirty: true,
       shouldValidate: false,
     });
 
     if (!file) {
+      const message = 'Image is required.';
+
+      setImageFileError(message);
       setError('imageBase64', {
-        message: 'Image is required.',
+        message,
         type: 'manual',
       });
       return;
     }
 
     if (!isAcceptedImageFile(file)) {
+      const message = 'Image must be PNG or JPEG and less than 2MB.';
+
+      setImageFileError(message);
       setError('imageBase64', {
-        message: 'Image must be PNG or JPEG and less than 2MB.',
+        message,
         type: 'manual',
       });
       return;
@@ -96,14 +106,20 @@ export function HookForm({ onSuccess }: HookFormProps) {
       const base64 = await fileToBase64(file);
 
       setImagePreview(base64);
+      setImageFileError('');
+
       setValue('imageBase64', base64, {
         shouldDirty: true,
         shouldValidate: true,
       });
+
       clearErrors('imageBase64');
     } catch {
+      const message = 'Failed to read image file.';
+
+      setImageFileError(message);
       setError('imageBase64', {
-        message: 'Failed to read image file.',
+        message,
         type: 'manual',
       });
     }
@@ -114,6 +130,7 @@ export function HookForm({ onSuccess }: HookFormProps) {
 
     reset(DEFAULT_VALUES);
     setImagePreview('');
+    setImageFileError('');
     onSuccess();
   };
 
@@ -203,7 +220,7 @@ export function HookForm({ onSuccess }: HookFormProps) {
         <p className={styles.hint}>
           Accepted formats: PNG, JPEG. Max size: 2MB.
         </p>
-        <FieldError message={errors.imageBase64?.message} />
+        <FieldError message={imageFileError || errors.imageBase64?.message} />
       </div>
 
       {imagePreview && (
@@ -279,7 +296,11 @@ export function HookForm({ onSuccess }: HookFormProps) {
         <FieldError message={errors.termsAccepted?.message} />
       </div>
 
-      <button className={styles.submitButton} disabled={!isValid} type="submit">
+      <button
+        className={styles.submitButton}
+        disabled={!isValid || Boolean(imageFileError)}
+        type="submit"
+      >
         Submit React Hook Form
       </button>
     </form>

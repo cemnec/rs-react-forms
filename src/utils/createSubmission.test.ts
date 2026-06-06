@@ -1,15 +1,23 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createSubmission } from './createSubmission';
 
 describe('createSubmission', () => {
-  it('creates submission without passwords', () => {
+  beforeEach(() => {
     vi.stubGlobal('crypto', {
       randomUUID: () => 'submission-1',
     });
 
+    vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-06-04T10:00:00.000Z'));
+  });
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('creates submission without passwords', () => {
     const submission = createSubmission(
       {
         name: 'John',
@@ -40,8 +48,5 @@ describe('createSubmission', () => {
 
     expect(submission).not.toHaveProperty('password');
     expect(submission).not.toHaveProperty('confirmPassword');
-
-    vi.unstubAllGlobals();
-    vi.useRealTimers();
   });
 });

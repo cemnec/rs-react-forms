@@ -30,4 +30,36 @@ describe('formStore', () => {
 
     expect(useFormStore.getState().submissions).toEqual([submission]);
   });
+
+  it('keeps all submissions and adds newest submission first', () => {
+    useFormStore.setState({ submissions: [] });
+
+    const firstSubmission = {
+      id: 'submission-1',
+      source: 'uncontrolled' as const,
+      name: 'John',
+      age: 30,
+      email: 'john@example.com',
+      gender: 'male' as const,
+      termsAccepted: true,
+      imageBase64: 'data:image/png;base64,test',
+      country: 'Ukraine',
+      createdAt: '2026-06-03T00:00:00.000Z',
+    };
+
+    const secondSubmission = {
+      ...firstSubmission,
+      id: 'submission-2',
+      name: 'Jane',
+      email: 'jane@example.com',
+    };
+
+    useFormStore.getState().addSubmission(firstSubmission);
+    useFormStore.getState().addSubmission(secondSubmission);
+
+    expect(useFormStore.getState().submissions).toEqual([
+      secondSubmission,
+      firstSubmission,
+    ]);
+  });
 });

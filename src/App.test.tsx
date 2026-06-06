@@ -1,6 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import App from './App';
 import { useFormStore } from './store/formStore';
@@ -17,6 +17,10 @@ describe('App', () => {
     document.body.innerHTML = '';
     renderModalRoot();
     useFormStore.setState({ submissions: [] });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('renders application title', () => {
@@ -106,8 +110,6 @@ describe('App', () => {
     });
 
     expect(card).toHaveAttribute('data-highlighted', 'false');
-
-    vi.useRealTimers();
   });
 
   it('opens and closes React Hook Form modal', async () => {
@@ -126,5 +128,54 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: /close modal/i }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('submits uncontrolled form from modal and displays card', async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(
+      screen.getByRole('button', { name: /open uncontrolled form/i }),
+    );
+
+    expect(
+      await screen.findByRole('heading', { name: /uncontrolled form/i }),
+    ).toBeInTheDocument();
+
+    await user.type(await screen.findByLabelText(/^name$/i), 'John');
+    await user.type(screen.getByLabelText(/^age$/i), '30');
+    await user.type(screen.getByLabelText(/^email$/i), 'john@example.com');
+
+    await user.click(screen.getByRole('radio', { name: /^male$/i }));
+
+    const file = new File(['image content'], 'avatar.png', {
+      type: 'image/png',
+    });
+
+    await user.upload(screen.getByLabelText(/^image$/i), file);
+
+    await user.type(screen.getByLabelText(/^password$/i), 'Password1!');
+    await user.type(screen.getByLabelText(/^confirm password$/i), 'Password1!');
+    await user.type(screen.getByLabelText(/^country$/i), 'Ukraine');
+
+    await user.click(
+      screen.getByLabelText(/i accept the terms and conditions/i),
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: /submit uncontrolled form/i }),
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    expect(
+      screen.getByRole('article', { name: /john submission/i }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText('john@example.com')).toBeInTheDocument();
+    expect(screen.getByText('Ukraine')).toBeInTheDocument();
   });
 });

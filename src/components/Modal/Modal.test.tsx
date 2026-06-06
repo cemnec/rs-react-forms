@@ -25,6 +25,10 @@ describe('Modal', () => {
       </Modal>,
     );
 
+    const modalRoot = document.getElementById('modal-root');
+    const overlay = screen.getByTestId('modal-overlay');
+
+    expect(modalRoot).toContainElement(overlay);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /test modal/i }),
