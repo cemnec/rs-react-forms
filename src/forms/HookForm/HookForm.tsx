@@ -16,10 +16,10 @@ import {
   isAcceptedImageFile,
 } from '../../schemas/formSchema';
 import { useFormStore } from '../../store/formStore';
+import styles from '../../styles/form.module.css';
 import type { Gender } from '../../types/form';
 import { createSubmission } from '../../utils/createSubmission';
 import { fileToBase64 } from '../../utils/fileToBase64';
-import styles from './HookForm.module.css';
 
 type HookFormProps = {
   onSuccess: () => void;
