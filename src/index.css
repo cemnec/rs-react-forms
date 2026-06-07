@@ -64,34 +64,5 @@ button {
   font-size: 14px;
   font-weight: 600;
   margin: 6px 0 0;
-}
-
-.radioGroup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.radioOption,
-.checkboxOption {
-  align-items: center;
-  display: inline-flex;
-  gap: 8px;
-}
-
-.radioLabel,
-.checkboxLabel {
-  color: var(--color-text);
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.radioLabel {
-  text-transform: capitalize;
-}
-
-.checkboxField {
-  display: grid;
-  gap: 8px;
+  min-height: 20px;
 }

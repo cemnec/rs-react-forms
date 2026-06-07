@@ -3,13 +3,13 @@ type FieldErrorProps = {
 };
 
 export function FieldError({ message }: FieldErrorProps) {
-  if (!message) {
-    return null;
-  }
-
   return (
-    <p className="field-error" role="alert">
-      {message}
+    <p
+      aria-live="polite"
+      className="field-error"
+      role={message ? 'alert' : undefined}
+    >
+      {message ?? '\u00A0'}
     </p>
   );
 }

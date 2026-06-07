@@ -117,4 +117,12 @@ describe('isAcceptedImageFile', () => {
 
     expect(isAcceptedImageFile(file)).toBe(false);
   });
+
+  it('returns false when file extension is not accepted even with valid mime type', () => {
+    const file = new File(['image'], 'avatar.gif', {
+      type: 'image/png',
+    });
+
+    expect(isAcceptedImageFile(file)).toBe(false);
+  });
 });

@@ -22,10 +22,22 @@ const isAcceptedImageBase64 = (value: string): boolean =>
   value.startsWith('data:image/png;base64,') ||
   value.startsWith('data:image/jpeg;base64,');
 
+const ACCEPTED_IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg'] as const;
+
+const hasAcceptedImageExtension = (fileName: string): boolean => {
+  const lowerCaseFileName = fileName.toLowerCase();
+
+  return ACCEPTED_IMAGE_EXTENSIONS.some((extension) =>
+    lowerCaseFileName.endsWith(extension),
+  );
+};
+
 export const isAcceptedImageFile = (file: File): boolean =>
   ACCEPTED_IMAGE_TYPES.includes(
     file.type as (typeof ACCEPTED_IMAGE_TYPES)[number],
-  ) && file.size <= MAX_IMAGE_SIZE_BYTES;
+  ) &&
+  hasAcceptedImageExtension(file.name) &&
+  file.size <= MAX_IMAGE_SIZE_BYTES;
 
 export const createFormSchema = (countries: readonly string[]) =>
   z
