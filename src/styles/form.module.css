@@ -171,3 +171,18 @@
 .radioLabel {
   text-transform: capitalize;
 }
+
+.submitButton:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.75;
+  transform: none;
+}
+
+.submitButton:disabled:hover {
+  background: #cbd5e1;
+  box-shadow: none;
+  transform: none;
+}
